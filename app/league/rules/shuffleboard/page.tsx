@@ -48,7 +48,7 @@ export default function ShuffleboardRulesPage() {
       <Sec title="投げるときの注意">
         <Bullets items={[
           'テーブルをたたいたり、揺らしたりしてはいけません。',
-          '止まっているウエイトを、手で動かしたり触ったりしないでください。',
+          'テーブルの上のウエイトや、テーブルの表面に触ってはいけません。',
         ]} />
       </Sec>
 
