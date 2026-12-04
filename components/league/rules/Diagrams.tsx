@@ -17,32 +17,33 @@ function Weight({ x, y, color, label, faded }: { x: number; y: number; color: st
 
 // テーブルシャッフルボード：得点する側の端と、ウエイトの数え方の例
 export function ShuffleboardDiagram() {
-  const top = 60, bot = 200, foul = 150, two = 470, three = 535, end = 600
+  const top = 60, bot = 200, foul = 140, two = 420, three = 480, four = 540, end = 600
   return (
-    <svg viewBox="0 0 640 290" className="w-full h-auto" role="img" aria-label="テーブルシャッフルボードの得点ゾーンと数え方の例">
+    <svg viewBox="0 0 640 330" className="w-full h-auto" role="img" aria-label="テーブルシャッフルボードの得点ゾーンと数え方の例">
       {/* テーブル */}
       <rect x={10} y={top - 10} width={end - 10} height={bot - top + 20} rx={6} fill="#3a2a17" />
       <rect x={10} y={top} width={end - 10} height={bot - top} fill="#d9bb8a" />
       {/* 線 */}
-      {[foul, two, three].map(x => <line key={x} x1={x} y1={top} x2={x} y2={bot} stroke="#5a3e1b" strokeWidth={3} />)}
+      {[foul, two, three, four].map(x => <line key={x} x1={x} y1={top} x2={x} y2={bot} stroke="#5a3e1b" strokeWidth={3} />)}
       <line x1={end} y1={top - 10} x2={end} y2={bot + 10} stroke="#5a3e1b" strokeWidth={2} />
       {/* ゾーンの数字 */}
-      <text x={(foul + two) / 2} y={top + 34} textAnchor="middle" fontSize={32} fontWeight={700} fill="#8a6a3c" fontFamily={FONT}>1</text>
-      <text x={(two + three) / 2} y={top + 34} textAnchor="middle" fontSize={32} fontWeight={700} fill="#8a6a3c" fontFamily={FONT}>2</text>
-      <text x={(three + end) / 2} y={top + 34} textAnchor="middle" fontSize={32} fontWeight={700} fill="#8a6a3c" fontFamily={FONT}>3</text>
+      {[[foul, two, '1'], [two, three, '2'], [three, four, '3'], [four, end, '4']].map(([x1, x2, n]) => (
+        <text key={n as string} x={((x1 as number) + (x2 as number)) / 2} y={top + 34} textAnchor="middle" fontSize={32} fontWeight={700} fill="#8a6a3c" fontFamily={FONT}>{n}</text>
+      ))}
       {/* ウエイト */}
-      <Weight x={92} y={160} color={BLUE} faded />
-      <text x={92} y={167} textAnchor="middle" fontSize={22} fontWeight={700} fill="#fff" fontFamily={FONT}>×</text>
-      <Weight x={380} y={170} color={RED} label="×" />
-      <Weight x={500} y={115} color={BLUE} />
-      <Weight x={565} y={160} color={RED} label="3" />
-      <Weight x={603} y={98} color={RED} label="4" />
+      <Weight x={86} y={160} color={BLUE} faded />
+      <text x={86} y={167} textAnchor="middle" fontSize={22} fontWeight={700} fill="#fff" fontFamily={FONT}>×</text>
+      <Weight x={340} y={170} color={RED} label="×" />
+      <Weight x={510} y={120} color={BLUE} />
+      <Weight x={570} y={165} color={RED} label="4" />
+      <Weight x={603} y={98} color={RED} label="5" />
       {/* 説明 */}
       <g fontFamily={FONT} fontSize={20} fill={MUTED}>
         <text x={foul} y={bot + 40} textAnchor="middle">ファウルライン</text>
         <text x={two} y={bot + 40} textAnchor="middle">2の線</text>
-        <text x={three + 8} y={bot + 68} textAnchor="middle">3の線</text>
-        <text x={end + 4} y={top - 22} textAnchor="end">台の端（はみ出す＝4点）</text>
+        <text x={three} y={bot + 66} textAnchor="middle">3の線</text>
+        <text x={four} y={bot + 92} textAnchor="middle">4の線</text>
+        <text x={end + 4} y={top - 22} textAnchor="end">台の端（はみ出す＝5点）</text>
         <text x={14} y={top - 22}>投げる方向 →</text>
       </g>
     </svg>
