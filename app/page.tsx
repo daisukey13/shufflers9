@@ -79,6 +79,9 @@ export default function PortalPage() {
             </p>
             <span className="mt-3 inline-block text-sm font-semibold text-amber-400">大会を見る →</span>
           </Link>
+          <Link href="/league/rules" className="mt-3 inline-block text-sm text-gray-400 hover:text-amber-300">
+            3競技のルール説明 →
+          </Link>
         </section>
       </main>
 

@@ -18,6 +18,9 @@ export default async function LeagueIndexPage() {
         </div>
         <h1 className="mt-4 text-2xl sm:text-3xl font-bold">マイナースポーツリーグ 大会一覧</h1>
         <p className="mt-2 text-sm text-gray-400">テーブルシャッフルボード・コーンホール・モルックの3競技を回る大会です。</p>
+        <Link href="/league/rules" className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-400/50 px-4 py-1.5 text-sm font-semibold text-amber-300 hover:bg-amber-400/10">
+          ルール説明（大会の決まりと3競技の遊び方） →
+        </Link>
         {events === null
           ? <p className="mt-10 text-gray-400">大会の情報は準備中です。</p>
           : <LeagueIndexClient events={events} />}
