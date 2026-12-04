@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { hasMfa } from '@/lib/auth/mfa'
 
 async function checkAdmin() {
   const supabase = await createClient()
@@ -11,7 +12,8 @@ async function checkAdmin() {
     .select('is_admin')
     .eq('user_id', user.id)
     .single()
-  return player?.is_admin ? user : null
+  // 管理者でも2段階認証を済ませていなければ不可
+  return player?.is_admin && (await hasMfa(supabase)) ? user : null
 }
 
 export async function POST(

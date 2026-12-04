@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { formatEventDate, type LeagueEvent } from '@/lib/league/events'
+import { getLeagueRole } from '@/lib/league/role'
 
 const DEFAULT_TITLE = '3種競技大会'
 
@@ -18,13 +19,8 @@ export default function LeagueIndexClient({ events }: { events: LeagueEvent[] })
   const [armDelete, setArmDelete] = useState<string | null>(null)
 
   useEffect(() => {
-    const sb = createClient()
-    ;(async () => {
-      const { data: { user } } = await sb.auth.getUser()
-      if (!user) return
-      const { data } = await sb.from('players').select('is_admin').eq('user_id', user.id).maybeSingle()
-      setIsAdmin(!!data?.is_admin)
-    })().catch(() => {})
+    // 大会の作成・削除は、2段階認証を済ませた管理者だけ
+    getLeagueRole(createClient()).then(r => setIsAdmin(r === 'admin'))
   }, [])
 
   async function createEvent(e: React.FormEvent) {

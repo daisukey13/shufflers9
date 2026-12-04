@@ -1,6 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import { hasMfa, mfaUrl } from '@/lib/auth/mfa'
+import LogoutButton from '@/components/ui/LogoutButton'
 
 export default async function AdminLayout({
   children,
@@ -18,6 +20,8 @@ export default async function AdminLayout({
     .single()
 
   if (!player?.is_admin) redirect('/shufflers')
+  // 管理画面は2段階認証（認証アプリの数字）を済ませたログインだけ
+  if (!(await hasMfa(supabase))) redirect(mfaUrl('/shufflers/admin'))
 
   return (
     <div className="min-h-screen bg-transparent text-white">
@@ -27,6 +31,10 @@ export default async function AdminLayout({
           <Link href="/shufflers/admin" className="text-white font-bold hover:text-purple-400 transition">
             管理画面
           </Link>
+          <div className="ml-auto flex items-center gap-5">
+            <Link href="/mfa" className="text-gray-400 hover:text-white text-sm transition">2段階認証の設定</Link>
+            <LogoutButton />
+          </div>
         </div>
       </header>
       <main className="max-w-6xl mx-auto px-4 py-8">

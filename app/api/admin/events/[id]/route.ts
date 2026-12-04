@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { hasMfa, MFA_REQUIRED_MESSAGE } from '@/lib/auth/mfa'
 
 export async function DELETE(
   _req: NextRequest,
@@ -18,6 +19,7 @@ export async function DELETE(
     .single()
 
   if (!player?.is_admin) return NextResponse.json({ error: '管理者権限が必要です' }, { status: 403 })
+  if (!(await hasMfa(supabase))) return NextResponse.json({ error: MFA_REQUIRED_MESSAGE }, { status: 403 })
 
   await supabase.from('events').delete().eq('id', id)
 

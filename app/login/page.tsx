@@ -30,7 +30,8 @@ export default function LoginPage() {
     const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ turnstileToken, nameOrEmail, password, mode }),
+      // ?next= があれば、ログイン後にそのページへ戻る（大会ページからのログインなど）
+      body: JSON.stringify({ turnstileToken, nameOrEmail, password, mode, next: new URLSearchParams(window.location.search).get('next') }),
     })
     setTurnstileToken(null)
 
