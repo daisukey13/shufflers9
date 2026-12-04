@@ -562,3 +562,62 @@
 .lg-root table.gdd td{font-size:2.2vw}
 .lg-root table.gdd thead th{padding-bottom:.4vw}
 .lg-root .tl-list .l small{font-weight:400}
+/* スケジュールのページ：スマホ（幅が狭い画面）では左右に分けず、上下に並べて縦にスクロール */
+@media (max-width:760px){
+  .lg-root.display.d-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .lg-root .d-wrap.pg-schedule{height:auto;min-height:100vh;padding:12px 12px 16px;gap:10px}
+  .lg-root .pg-schedule .d-main{grid-template-columns:1fr;gap:12px}
+  .lg-root .pg-schedule .d-side{padding:12px 12px 14px;border-radius:12px;overflow:visible}
+  .lg-root .pg-schedule .d-side h2{font-size:17px;margin-bottom:6px}
+  .lg-root .pg-schedule .d-side h2 .sub{display:block;font-size:12px;margin-top:2px}
+  .lg-root .pg-schedule .d-side .note{font-size:12px}
+  .lg-root .pg-schedule .scp .sct th{font-size:11px;padding:2px 4px 6px}
+  .lg-root .pg-schedule .scp .sct th span{font-size:11px;padding:1px 5px;border-radius:4px}
+  .lg-root .pg-schedule .scp .sct th.tm{width:64px}
+  .lg-root .pg-schedule .scp .sct.rest th.rs{width:56px}
+  .lg-root .pg-schedule .scp .sct td{padding:6px 4px}
+  .lg-root .pg-schedule .scp .sct td.tm{font-size:14px;line-height:1.2;white-space:normal}
+  .lg-root .pg-schedule .scp .sct td.tm b{font-size:11px}
+  .lg-root .pg-schedule .scp .sct td.mu{border-left-width:3px}
+  .lg-root .pg-schedule .scp .sct td.mu div,.lg-root .pg-schedule .scp .sct td.rs div{font-size:13px;line-height:1.3;white-space:normal;overflow:visible}
+  .lg-root .pg-schedule .scp .sct td.rs div{font-size:12px}
+  .lg-root .pg-schedule .scp .sct i{min-width:16px;height:16px;font-size:10px;border-radius:3px;margin-right:4px}
+  .lg-root .pg-schedule .scp .sct td.lb,.lg-root .pg-schedule .scp .sct tr.pr td.tm{font-size:12px}
+  .lg-root .pg-schedule .scp .sct tr.is-now td.tm{box-shadow:inset 3px 0 0 #2f7ff0}
+  .lg-root .pg-schedule .scp .flw li{grid-template-columns:84px 1fr;gap:8px;padding:6px 6px}
+  .lg-root .pg-schedule .scp .flw .t{font-size:16px}
+  .lg-root .pg-schedule .scp .flw .t small{font-size:11px}
+  .lg-root .pg-schedule .scp .flw .l{font-size:14px}
+  .lg-root .pg-schedule .scp .flw .l small{font-size:11px}
+  .lg-root .pg-schedule .scp .flw li.kr .t{font-size:13px;padding-left:10px}
+  .lg-root .pg-schedule .scp .flw li.kr .l{font-size:12px;gap:4px}
+  .lg-root .pg-schedule .scp .flw li.kr em{font-size:11px;padding:0 5px;border-radius:4px}
+  .lg-root .pg-schedule .scp .flw li.is-now{box-shadow:inset 3px 0 0 #2f7ff0}
+  .lg-root .pg-schedule table.gdd th,.lg-root .pg-schedule table.gdd td{padding:6px 4px}
+  .lg-root .pg-schedule table.gdd thead th{font-size:13px}
+  .lg-root .pg-schedule table.gdd tbody th{font-size:12px;width:auto}
+  .lg-root .pg-schedule table.gdd td{font-size:16px;line-height:1.2}
+  .lg-root .pg-schedule table.gdd .sep{display:none}
+  .lg-root .pg-schedule table.gdd .e{display:block;font-size:12px;color:#9cb0c5;font-weight:500}
+  .lg-root .pg-schedule table.gdd .e::before{content:'〜'}
+  .lg-root .pg-schedule table.gdd .na{font-size:12px}
+}
+.lg-root .sct th span b{font-weight:700}
+.lg-root .sct th span .sh{display:none}
+@media (max-width:760px){
+  .lg-root .pg-schedule .scp .sct th span .fl{display:none}
+  .lg-root .pg-schedule .scp .sct th span .sh{display:inline}
+  .lg-root .pg-schedule .scp .sct th span{white-space:nowrap}
+  .lg-root .pg-schedule .scp .sct th.tm{width:72px}
+  .lg-root .pg-schedule .scp .sct td.tm b{font-size:10px;white-space:nowrap}
+  .lg-root .pg-schedule .d-top{gap:10px}
+  .lg-root .pg-schedule .d-league{font-size:11px}
+  .lg-root .pg-schedule .d-title{font-size:18px}
+  .lg-root .pg-schedule .d-stage{font-size:12px}
+  .lg-root .pg-schedule .d-phase{font-size:11px;padding:2px 6px}
+  .lg-root .pg-schedule .d-timer{font-size:34px}
+  .lg-root .pg-schedule .d-prog{height:4px}
+  .lg-root .pg-schedule .d-foot{font-size:12px;padding-top:6px;gap:10px}
+  .lg-root .pg-schedule .d-foot .pgs span{font-size:11px;padding:2px 8px}
+  .lg-root .pg-schedule .d-foot .clk{font-size:15px}
+}
