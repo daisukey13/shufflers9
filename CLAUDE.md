@@ -2,8 +2,12 @@
 
 ## プロジェクト概要
 
-**豊浦シャッフラーズクラブ** (Toyoura Shufflers Club) の会員管理・ランキングシステム。
-テーブルシャッフルボードクラブ向けの会員・試合・トーナメント・ランキング管理 Web アプリ。
+**豊浦マイナースポーツリーグ** のサイト。トップページ（`/`）から、競技別のランキングサイトと大会ライブへ進む。
+
+- `/shufflers/…` — **豊浦シャッフラーズクラブ** (Toyoura Shufflers Club) の会員管理・ランキングシステム（テーブルシャッフルボード）
+- `/league` — マイナースポーツリーグの大会一覧、`/league/実施年月日` — 大会ライブ（3種競技：SB・CH・ML）
+- コーンホール・モルックのランキングは準備中
+
 本番URL: https://toyoura.online
 
 ---
@@ -26,11 +30,16 @@
 
 ```
 app/
-  (public)/         # 認証不要の公開ページ
-  (auth)/mypage/    # ログイン必須ページ
-  admin/            # 管理者専用ページ
+  page.tsx          # トップページ（競技別ランキング・大会一覧への入り口）
+  shufflers/        # シャッフラーズクラブ（/shufflers 配下）
+    (public)/       # 認証不要の公開ページ（ホーム・ランキング・メンバー・試合結果・大会など）
+    (auth)/         # ログイン必須ページ（マイページ・試合登録・大会エントリー）
+    admin/          # 管理者専用ページ
+  (public)/         # 共通ページ（会員登録・パスワード再設定・規約・お問い合わせ）※アドレスは / 直下
+  login/            # ログイン
   auth/             # 認証フロー (callback, confirm, reset)
   api/              # API ルート
+  league/           # マイナースポーツリーグ（大会一覧・大会ライブ）
 components/         # 共通コンポーネント
 lib/
   supabase/
@@ -38,6 +47,7 @@ lib/
     admin.ts        # 管理者クライアント (service role key / RLS バイパス)
     client.ts       # クライアントサイドクライアント (anon key)
   queries/          # DB クエリ関数群
+  league/           # 大会ライブ（app.js＝画面本体、shim.ts＝Supabase への読み書き、events.ts）
   elo.ts            # ELO レーティング計算 (K=32)
 types/index.ts      # 全 TypeScript 型定義
 ```
@@ -46,25 +56,36 @@ types/index.ts      # 全 TypeScript 型定義
 
 ## 主要機能
 
+シャッフラーズクラブのページはすべて `/shufflers` 配下。旧アドレス（`/players` など）は `next.config.ts` で `/shufflers/…` へ転送している。
+`/login`・`/register`・`/forgot-password`・`/reset-password`・`/welcome`・`/auth/*`・`/api/*`・`/terms`・`/privacy`・`/contact` は Supabase の認証メールや外部連携の都合で `/` 直下のまま。
+
 ### 公開ページ
-- `/` — ホームページ (統計・トップ5・バナー・告知・最近の試合)
-- `/players` — 会員一覧 (HC/レーティング順ソート、検索)
-- `/rankings` — ランキング (週次/月次/全期間)
-- `/matches` — 試合結果一覧
-- `/tournaments` — トーナメント一覧・詳細
+- `/shufflers` — ホームページ (統計・トップ5・バナー・告知・最近の試合)
+- `/shufflers/players` — 会員一覧 (HC/レーティング順ソート、検索)
+- `/shufflers/rankings` — ランキング (週次/月次/全期間)
+- `/shufflers/matches` — 試合結果一覧
+- `/shufflers/tournaments` — トーナメント一覧・詳細
 
 ### ユーザーページ (要ログイン)
-- `/mypage` — マイページ (勝敗・stats)
-- `/matches/register/singles` — シングルス試合登録
-- `/matches/register/doubles` — ダブルス試合登録
+- `/shufflers/mypage` — マイページ (勝敗・stats)
+- `/shufflers/matches/register/singles` — シングルス試合登録
+- `/shufflers/matches/register/doubles` — ダブルス試合登録
 
 ### 管理者ページ
-- `/admin` — ダッシュボード
-- `/admin/players` — 会員管理 (作成/編集/非活性化)
-- `/admin/matches` — 試合管理 (編集/削除)
-- `/admin/tournaments/[id]` — トーナメント進行 (エントリー → 予選 → 決勝)
-- `/admin/ranking-config` — ランキング計算パラメータ調整
-- `/admin/line` — LINE ブロードキャスト
+- `/shufflers/admin` — ダッシュボード
+- `/shufflers/admin/players` — 会員管理 (作成/編集/非活性化)
+- `/shufflers/admin/matches` — 試合管理 (編集/削除)
+- `/shufflers/admin/tournaments/[id]` — トーナメント進行 (エントリー → 予選 → 決勝)
+- `/shufflers/admin/ranking-config` — ランキング計算パラメータ調整
+- `/shufflers/admin/line` — LINE ブロードキャスト
+
+### マイナースポーツリーグ（大会ライブ）
+- `/league` — 大会一覧。管理者は大会の作成・削除ができる
+- `/league/実施年月日` — 大会ライブ。`#display`（プロジェクタ）、`#score`（得点入力）、`#admin`（本部：タイマー・設定・リセット）、`#display-standings` などの固定表示
+- 画面本体は `lib/league/app.js`（claude.ai の試作版から移植した素の JS）。`components/league/LeagueLive.tsx` が Supabase につないで起動する
+- データは `league_events`（大会）と `league_docs`（大会ごとの設定・タイマー・得点・写真の記録を path ごとに jsonb で保存）。写真と動画は Storage の `league-media` バケット
+- 読み取りは誰でも、書き込みは管理者（`players.is_admin`）だけ（RLS と `is_league_admin()`）。変更は Realtime で配信し、30秒ごとの読み直しでも追いつく
+- テーブル・ポリシー・バケットの作成 SQL は `supabase/league.sql`
 
 ---
 
@@ -85,6 +106,8 @@ types/index.ts      # 全 TypeScript 型定義
 | `tournament_pairs` | ダブルスペア |
 | `notices` | 告知 |
 | `ranking_config` | ランキング計算設定 |
+| `league_events` | マイナースポーツリーグの大会（slug＝実施年月日） |
+| `league_docs` | 大会ごとのデータ（event/config・event/timer・matches/*・photos/*） |
 
 ---
 
