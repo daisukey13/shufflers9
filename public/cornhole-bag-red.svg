@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <title>コーンホールのバッグ（ホタテ）</title>
+  <title>コーンホールのバッグ（イチゴ）</title>
   <defs>
     <radialGradient id="bag" cx="40%" cy="35%" r="75%">
       <stop offset="0" stop-color="#f0574a"/>
@@ -15,13 +15,18 @@
     <!-- しわ -->
     <path d="M70 92 Q84 86 92 96" fill="none" stroke="#ff8a7d" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
     <path d="M176 176 Q188 166 196 172" fill="none" stroke="#7d140e" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
-    <!-- ホタテのロゴ -->
-    <circle cx="128" cy="128" r="50" fill="#fff"/>
-    <circle cx="128" cy="128" r="44" fill="none" stroke="#d23328" stroke-width="3"/>
-    <g fill="none" stroke="#c0281e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M128 152 L100 136 Q94 110 112 98 Q128 90 144 98 Q162 110 156 136 Z"/>
-      <path d="M128 152 L108 104 M128 152 L118 96 M128 152 L128 94 M128 152 L138 96 M128 152 L148 104 M128 152 L102 122 M128 152 L154 122"/>
-      <path d="M116 152 L140 152 L136 162 L120 162 Z"/>
+    <!-- 白抜きのイチゴ -->
+    <g transform="translate(128 132) scale(1.55) translate(-125 -130)">
+      <path d="M125 164 Q98 148 98 124 Q98 107 113 105 Q125 104 125 111 Q125 104 137 105 Q152 107 152 124 Q152 148 125 164 Z" fill="#fff"/>
+      <path d="M106 103 L115 109 L117 98 L125 107 L133 98 L135 109 L144 103 L138 114 L112 114 Z" fill="#fff" stroke="#d23328" stroke-width="2.2" stroke-linejoin="round"/>
+      <g fill="#d23328">
+        <ellipse cx="113" cy="124" rx="2.4" ry="3.4"/>
+        <ellipse cx="125" cy="120" rx="2.4" ry="3.4"/>
+        <ellipse cx="137" cy="124" rx="2.4" ry="3.4"/>
+        <ellipse cx="118" cy="137" rx="2.4" ry="3.4"/>
+        <ellipse cx="132" cy="137" rx="2.4" ry="3.4"/>
+        <ellipse cx="125" cy="150" rx="2.4" ry="3.4"/>
+      </g>
     </g>
   </g>
 </svg>

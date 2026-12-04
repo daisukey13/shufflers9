@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <title>モルック（イチゴ）</title>
+  <title>モルック（ホタテ）</title>
   <defs>
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f3d39d"/>
       <stop offset="0.45" stop-color="#dcae6c"/>
       <stop offset="1" stop-color="#a8743b"/>
     </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#6b4420" flood-opacity="0.55"/>
+    </filter>
   </defs>
   <g transform="rotate(-35 128 128)">
     <!-- 木の棒（円柱）。片方の端は斜めの切り口 -->
@@ -19,18 +22,14 @@
     </g>
     <ellipse cx="34" cy="128" rx="13" ry="48" fill="#e8c38a" stroke="#a8743b" stroke-width="3"/>
     <ellipse cx="34" cy="128" rx="6" ry="26" fill="none" stroke="#c99a5e" stroke-width="2"/>
-    <!-- イチゴのロゴ -->
-    <g transform="rotate(35 122 128) translate(-3 0)">
-      <circle cx="125" cy="128" r="42" fill="#fff"/>
-      <path d="M125 162 Q100 146 100 124 Q100 108 114 106 Q125 105 125 112 Q125 105 136 106 Q150 108 150 124 Q150 146 125 162 Z" fill="#e0302a"/>
-      <path d="M108 104 L116 110 L118 100 L125 108 L132 100 L134 110 L142 104 L136 114 L114 114 Z" fill="#2f9a4a"/>
-      <g fill="#ffe27a">
-        <ellipse cx="114" cy="124" rx="2.2" ry="3"/>
-        <ellipse cx="125" cy="120" rx="2.2" ry="3"/>
-        <ellipse cx="136" cy="124" rx="2.2" ry="3"/>
-        <ellipse cx="119" cy="136" rx="2.2" ry="3"/>
-        <ellipse cx="131" cy="136" rx="2.2" ry="3"/>
-        <ellipse cx="125" cy="148" rx="2.2" ry="3"/>
+    <!-- 白抜きのホタテ（棒の向きに合わせず、まっすぐ立てる） -->
+    <g transform="rotate(35 120 128)">
+      <g transform="translate(120 128) scale(1.2) translate(-128 -124)" filter="url(#sh)">
+        <path d="M128 152 L98 135 Q91 108 111 95 Q128 86 145 95 Q165 108 158 135 Z" fill="#fff"/>
+        <path d="M115 150 L141 150 L137 162 L119 162 Z" fill="#fff"/>
+        <g fill="none" stroke="#d9aa68" stroke-width="3" stroke-linecap="round">
+          <path d="M128 148 L108 104 M128 148 L118 96 M128 148 L128 93 M128 148 L138 96 M128 148 L148 104 M128 148 L101 122 M128 148 L155 122"/>
+        </g>
       </g>
     </g>
   </g>
