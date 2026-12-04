@@ -76,7 +76,7 @@ export default function MonthlyRankingModal({ entries, month }: Props) {
           {top3.map((entry, i) => (
             <Link
               key={entry.id}
-              href={`/players/${entry.id}`}
+              href={`/shufflers/players/${entry.id}`}
               onClick={() => setOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl bg-gradient-to-r border transition hover:opacity-90 ${MEDAL_BG[i]}`}
             >
@@ -128,7 +128,7 @@ export default function MonthlyRankingModal({ entries, month }: Props) {
               return (
                 <Link
                   key={entry.id}
-                  href={`/players/${entry.id}`}
+                  href={`/shufflers/players/${entry.id}`}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 transition"
                 >

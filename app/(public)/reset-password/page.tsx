@@ -33,7 +33,7 @@ export default function ResetPasswordPage() {
       return
     }
 
-    router.push('/mypage')
+    router.push('/shufflers/mypage')
   }
 
   return (

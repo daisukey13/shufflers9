@@ -141,7 +141,7 @@ export default function LoginPage() {
           </p>
 
           <p className="text-center">
-            <a href="/" className="text-sm text-gray-500 hover:text-gray-300 transition">
+            <a href="/shufflers" className="text-sm text-gray-500 hover:text-gray-300 transition">
               ← トップページへ戻る
             </a>
           </p>

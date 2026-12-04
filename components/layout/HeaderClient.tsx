@@ -4,11 +4,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const navItems = [
-  { href: '/rankings',   label: 'ランキング',   icon: '🏆' },
-  { href: '/players',    label: 'メンバー',     icon: '👥' },
-  { href: '/matches',    label: '試合結果',     icon: '📋' },
-  { href: '/tournaments',label: '大会',         icon: '🥇' },
-  { href: '/schedule',   label: 'スケジュール', icon: '📅' },
+  { href: '/shufflers/rankings',   label: 'ランキング',   icon: '🏆' },
+  { href: '/shufflers/players',    label: 'メンバー',     icon: '👥' },
+  { href: '/shufflers/matches',    label: '試合結果',     icon: '📋' },
+  { href: '/shufflers/tournaments',label: '大会',         icon: '🥇' },
+  { href: '/shufflers/schedule',   label: 'スケジュール', icon: '📅' },
 ]
 
 export default function HeaderClient({
@@ -23,7 +23,7 @@ export default function HeaderClient({
   return (
     <header className="bg-[#0b1520]/95 border-b border-yellow-600/20 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center">
+        <Link href="/shufflers" className="flex items-center">
           <img
             src="/shuffleboard-puck-blue.png"
             alt="ホーム"
@@ -49,7 +49,7 @@ export default function HeaderClient({
           ))}
         </nav>
         <Link
-          href="/mypage"
+          href="/shufflers/mypage"
           className="w-10 h-10 rounded-full border-2 border-amber-500/60 overflow-hidden flex items-center justify-center hover:border-amber-400 transition flex-shrink-0"
         >
           {isLoggedIn && avatarUrl ? (
