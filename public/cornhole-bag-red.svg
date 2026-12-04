@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>コーンホールのバッグ（ホタテ）</title>
+  <defs>
+    <radialGradient id="bag" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#f0574a"/>
+      <stop offset="0.6" stop-color="#d23328"/>
+      <stop offset="1" stop-color="#9e1f17"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-8 128 128)">
+    <!-- 布の袋（ふくらんだ四角） -->
+    <path d="M44 50 Q128 34 212 50 Q228 128 212 206 Q128 222 44 206 Q28 128 44 50 Z" fill="url(#bag)"/>
+    <!-- 縫い目 -->
+    <path d="M56 62 Q128 48 200 62 Q214 128 200 194 Q128 208 56 194 Q42 128 56 62 Z" fill="none" stroke="#7d140e" stroke-width="3" stroke-dasharray="7 6" opacity="0.75"/>
+    <!-- しわ -->
+    <path d="M70 92 Q84 86 92 96" fill="none" stroke="#ff8a7d" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    <path d="M176 176 Q188 166 196 172" fill="none" stroke="#7d140e" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <!-- ホタテのロゴ -->
+    <circle cx="128" cy="128" r="50" fill="#fff"/>
+    <circle cx="128" cy="128" r="44" fill="none" stroke="#d23328" stroke-width="3"/>
+    <g fill="none" stroke="#c0281e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M128 152 L100 136 Q94 110 112 98 Q128 90 144 98 Q162 110 156 136 Z"/>
+      <path d="M128 152 L108 104 M128 152 L118 96 M128 152 L128 94 M128 152 L138 96 M128 152 L148 104 M128 152 L102 122 M128 152 L154 122"/>
+      <path d="M116 152 L140 152 L136 162 L120 162 Z"/>
+    </g>
+  </g>
+</svg>
