@@ -81,6 +81,7 @@ types/index.ts      # 全 TypeScript 型定義
 
 ### マイナースポーツリーグ（大会ライブ）
 - `/league` — 大会一覧。管理者は大会の作成・削除ができる
+- `/league/rules` — ルール説明（大会の決まり）。`/league/rules/shuffleboard`・`/cornhole`・`/molkky` が各競技の遊び方・点の数え方・この大会での決まり。図は `components/league/rules/Diagrams.tsx`（SVG）
 - `/league/実施年月日` — 大会ライブ。`#display`（プロジェクタ）、`#score`（得点入力）、`#admin`（本部：タイマー・設定・リセット）、`#display-standings` などの固定表示
 - 当日スケジュール：本部の「大会の設定」で受付・開会の時刻と、練習・試合・インターバルなどの分数を設定すると、プロジェクタの「スケジュール」ページ（`#display-schedule`）に各ラウンドの時刻と組み合わせが出る。設定は `event/config` の `sched`。練習・試合・インターバルの分数は本部タイマーにも使う（`schedCfg()`・`daySchedule()`）
 - チーム数は本部で「未定／6／7／8」を選ぶ（`event/config` の `fmtFixed`。新しい大会は未定から）。未定の間は、大会ページ（`/league/実施年月日`）とプロジェクタのスケジュールに 6・7・8チームの目安を並べて出す（`guideTable()`）。決まると、大会ページに当日の流れと、対戦表の各ラウンドの時刻が出る
