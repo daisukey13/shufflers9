@@ -23,13 +23,25 @@ export default function HeaderClient({
   return (
     <header className="bg-[#0b1520]/95 border-b border-yellow-600/20 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link href="/shufflers" className="flex items-center">
-          <img
-            src="/shuffleboard-puck-blue.png"
-            alt="ホーム"
-            className="w-10 h-10 object-contain hover:opacity-80 transition"
-          />
-        </Link>
+        <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+          {/* 豊浦マイナースポーツリーグのトップ（toyoura.online/）へ戻る */}
+          <Link
+            href="/"
+            title="豊浦マイナースポーツリーグのトップへ"
+            aria-label="豊浦マイナースポーツリーグのトップへ"
+            className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-gray-400 hover:text-amber-300 transition"
+          >
+            <span className="text-xl sm:text-base leading-none">🏠</span>
+            <span className="hidden sm:block text-xs font-medium">トップ</span>
+          </Link>
+          <Link href="/shufflers" className="flex items-center">
+            <img
+              src="/shuffleboard-puck-blue.png"
+              alt="シャッフラーズクラブのホーム"
+              className="w-10 h-10 object-contain hover:opacity-80 transition"
+            />
+          </Link>
+        </div>
         <nav className="flex gap-1 sm:gap-5">
           {navItems.map(item => (
             <Link
