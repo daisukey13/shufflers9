@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <title>モルック（ホタテ）</title>
+  <title>モルック（豚ちゃん）</title>
   <defs>
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f3d39d"/>
@@ -22,13 +22,18 @@
     </g>
     <ellipse cx="34" cy="128" rx="13" ry="48" fill="#e8c38a" stroke="#a8743b" stroke-width="3"/>
     <ellipse cx="34" cy="128" rx="6" ry="26" fill="none" stroke="#c99a5e" stroke-width="2"/>
-    <!-- 白抜きのホタテ（棒の向きに合わせず、まっすぐ立てる） -->
+    <!-- 豚ちゃん（白い線画。棒の傾きに合わせず、まっすぐ立てる） -->
     <g transform="rotate(35 120 128)">
-      <g transform="translate(120 128) scale(1.2) translate(-128 -124)" filter="url(#sh)">
-        <path d="M128 152 L98 135 Q91 108 111 95 Q128 86 145 95 Q165 108 158 135 Z" fill="#fff"/>
-        <path d="M115 150 L141 150 L137 162 L119 162 Z" fill="#fff"/>
-        <g fill="none" stroke="#d9aa68" stroke-width="3" stroke-linecap="round">
-          <path d="M128 148 L108 104 M128 148 L118 96 M128 148 L128 93 M128 148 L138 96 M128 148 L148 104 M128 148 L101 122 M128 148 L155 122"/>
+      <g transform="translate(120 130) scale(0.9) translate(-128 -128)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sh)">
+        <path d="M104 104 L99 86 L116 97"/>
+        <path d="M152 104 L157 86 L140 97"/>
+        <circle cx="128" cy="130" r="36"/>
+        <ellipse cx="128" cy="142" rx="15" ry="10"/>
+        <g fill="#fff" stroke="none">
+          <ellipse cx="122" cy="142" rx="2.6" ry="3.6"/>
+          <ellipse cx="134" cy="142" rx="2.6" ry="3.6"/>
+          <circle cx="114" cy="122" r="3.8"/>
+          <circle cx="142" cy="122" r="3.8"/>
         </g>
       </g>
     </g>

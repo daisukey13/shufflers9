@@ -15,17 +15,13 @@
     <!-- しわ -->
     <path d="M70 92 Q84 86 92 96" fill="none" stroke="#ff8a7d" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
     <path d="M176 176 Q188 166 196 172" fill="none" stroke="#7d140e" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
-    <!-- 白抜きのイチゴ -->
-    <g transform="translate(128 132) scale(1.55) translate(-125 -130)">
-      <path d="M125 164 Q98 148 98 124 Q98 107 113 105 Q125 104 125 111 Q125 104 137 105 Q152 107 152 124 Q152 148 125 164 Z" fill="#fff"/>
-      <path d="M106 103 L115 109 L117 98 L125 107 L133 98 L135 109 L144 103 L138 114 L112 114 Z" fill="#fff" stroke="#d23328" stroke-width="2.2" stroke-linejoin="round"/>
-      <g fill="#d23328">
-        <ellipse cx="113" cy="124" rx="2.4" ry="3.4"/>
-        <ellipse cx="125" cy="120" rx="2.4" ry="3.4"/>
-        <ellipse cx="137" cy="124" rx="2.4" ry="3.4"/>
-        <ellipse cx="118" cy="137" rx="2.4" ry="3.4"/>
-        <ellipse cx="132" cy="137" rx="2.4" ry="3.4"/>
-        <ellipse cx="125" cy="150" rx="2.4" ry="3.4"/>
+    <!-- イチゴ（白い線画） -->
+    <g transform="translate(128 132) scale(1.55) translate(-125 -130)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M125 164 Q98 148 98 124 Q98 110 108 106 M142 106 Q152 110 152 124 Q152 148 125 164"/>
+      <path d="M106 103 L115 109 L117 98 L125 107 L133 98 L135 109 L144 103 L138 114 L112 114 Z"/>
+      <path d="M125 98 L125 90"/>
+      <g stroke-width="3">
+        <path d="M113 123 l0 4 M125 120 l0 4 M137 123 l0 4 M118 136 l0 4 M132 136 l0 4 M125 149 l0 4"/>
       </g>
     </g>
   </g>
