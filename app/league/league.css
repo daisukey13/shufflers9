@@ -675,3 +675,18 @@
 .lg-root .jrow select{flex:1 1 300px;max-width:380px;margin:0}
 .lg-root .jrow .btn{flex:0 0 auto}
 @media (max-width:560px){.lg-root .jrow select{max-width:none;flex-basis:100%}.lg-root .jrow .btn{flex:1 1 0;white-space:normal;line-height:1.3}}
+/* 最終順位（途中経過）：優勝が決まる前は、決勝の対戦と勝数を出す */
+.lg-root .fr-champ.pend{background:#12233a;color:#eef3f8;box-shadow:inset 0 0 0 calc(.2*var(--u)) #ffd23f66}
+.lg-root .fr-champ.pend .fr-k{border-color:#ffd23f;color:#ffd23f}
+.lg-root .fr-champ.pend .fr-s{background:#2a2410;color:#ffd23f}
+.lg-root .fr-vs{display:flex;flex-direction:column;align-items:stretch;gap:calc(.6*var(--u));width:100%}
+.lg-root .fr-vt{display:flex;align-items:center;justify-content:space-between;gap:calc(1*var(--u));background:#0f1d2e;border-radius:calc(.7*var(--u));padding:calc(.6*var(--u)) calc(1.2*var(--u))}
+.lg-root .fr-vn{font-size:calc(2.4*var(--u));font-weight:700;text-align:left;line-height:1.25;word-break:break-all}
+.lg-root .fr-vw{font-family:var(--lg-num);font-size:calc(4*var(--u));font-weight:700;color:#ffd23f;white-space:nowrap}
+.lg-root .fr-vw small{font-family:var(--lg-sans);font-size:calc(1.3*var(--u));margin-left:calc(.2*var(--u));color:#cfdae6}
+.lg-root .fr-vx{font-size:calc(1.4*var(--u));color:#8ea2b7}
+.lg-root .fr-tb h2 .sub{font-size:.7em;color:#8ea2b7;font-weight:500}
+.lg-root .frt td.rk.rng{font-size:calc(1.7*var(--u));white-space:nowrap;letter-spacing:-.02em}
+.lg-root .fr-tb.n7 table.frt td.rk.rng,.lg-root .fr-tb.n8 table.frt td.rk.rng{font-size:calc(1.4*var(--u))}
+.lg-root .fr-live{font-size:calc(1.4*var(--u));color:#cfdae6}
+.lg-root .fr-live b{font-family:var(--lg-num);font-size:1.4em;color:#fff;margin-left:calc(.4*var(--u))}
