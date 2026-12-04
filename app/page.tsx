@@ -15,14 +15,14 @@ const rankings = [
     name: 'コーンホール',
     club: null,
     href: null,
-    image: null,
+    image: '/cornhole-bag-red.svg',
     accent: 'from-orange-500/15 to-orange-900/5 border-orange-400/25',
   },
   {
     name: 'モルック',
     club: null,
     href: null,
-    image: null,
+    image: '/molkky-stick.svg',
     accent: 'from-emerald-500/15 to-emerald-900/5 border-emerald-400/25',
   },
 ] as const
