@@ -517,3 +517,48 @@
 .lg-root .scp.many .sc-r .note{font-size:.9vw}
 .lg-root .flw li{line-height:1.2}
 .lg-root .flw .l small{margin-top:.15vw}
+/* 当日スケジュール：大会ページ（事前案内・スマホ） */
+.lg-root .rd-t{font-family:var(--lg-num);font-weight:600;color:var(--muted);font-size:15px}
+.lg-root .gd-wrap{overflow-x:auto;margin-top:8px}
+.lg-root table.gd{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.lg-root table.gd th,.lg-root table.gd td{padding:7px 6px;border-bottom:1px solid #efece5;text-align:left;vertical-align:baseline}
+.lg-root table.gd thead th{font-size:13px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap}
+.lg-root table.gd tbody th{font-weight:500;color:var(--ink);font-size:13px}
+.lg-root table.gd td{font-family:var(--lg-num);font-size:17px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg-root table.gd .sep{font-family:var(--lg-sans);font-size:12px;color:var(--muted);margin:0 2px;font-weight:400}
+.lg-root table.gd .na{font-family:var(--lg-sans);font-size:13px;color:#a5adb5;font-weight:400}
+.lg-root table.gd tr.g-P td,.lg-root table.gd tr.g-F td{color:var(--acc)}
+.lg-root .tl-list{list-style:none;margin:0;padding:0}
+.lg-root .tl-list li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 2px;border-bottom:1px solid #efece5;align-items:baseline}
+.lg-root .tl-list .t{font-family:var(--lg-num);font-size:17px;font-weight:600;white-space:nowrap}
+.lg-root .tl-list .l{font-size:15px}
+.lg-root .tl-list .l small{display:block;font-size:12px;color:var(--muted)}
+.lg-root .tl-list li.stage .l{font-weight:700}
+.lg-root .tl-list li.stage .t{color:var(--acc)}
+.lg-root .tl-list li.lunch .l,.lg-root .tl-list li.ann .l{color:#8a5a00}
+/* 当日スケジュール（目安）：プロジェクタ */
+.lg-root .d-main.scg{grid-template-columns:1fr}
+.lg-root table.gdd{width:100%;border-collapse:collapse;flex:1;margin-top:.4vw}
+.lg-root table.gdd th,.lg-root table.gdd td{padding:.35vw 1vw;border-bottom:1px solid #1a2c40;text-align:left}
+.lg-root table.gdd thead th{font-size:1.5vw;color:#cfdae6;font-weight:700;border-bottom:1px solid #22364c}
+.lg-root table.gdd tbody th{font-size:1.55vw;font-weight:500;color:#dfe8f1;width:24%}
+.lg-root table.gdd td{font-family:var(--lg-num);font-size:2.4vw;font-weight:600;color:#eef3f8;white-space:nowrap}
+.lg-root table.gdd .sep{font-family:var(--lg-sans);font-size:1.2vw;color:#7f95ab;margin:0 .4vw;font-weight:400}
+.lg-root table.gdd .na{font-family:var(--lg-sans);font-size:1.4vw;color:#55697e;font-weight:400}
+.lg-root table.gdd tr.g-P td,.lg-root table.gdd tr.g-F td{color:#ffd23f}
+.lg-root table.gdd tr.g-lunch th,.lg-root table.gdd tr.g-ann th{color:#ffd9a0}
+.lg-root table.gd{min-width:0}
+.lg-root table.gd td b{font-weight:600}
+.lg-root table.gd tbody th{width:7.5em}
+@media (max-width:600px){
+  .lg-root table.gd .sep{display:none}
+  .lg-root table.gd .e{display:block;font-size:13px;color:var(--muted);font-weight:500}
+  .lg-root table.gd .e::before{content:'〜'}
+  .lg-root table.gd td{font-size:17px;line-height:1.2}
+  .lg-root table.gd th,.lg-root table.gd td{padding:7px 4px}
+}
+.lg-root table.gdd th,.lg-root table.gdd td{line-height:1.2;padding:.25vw 1vw}
+.lg-root table.gdd td b{font-weight:600}
+.lg-root table.gdd td{font-size:2.2vw}
+.lg-root table.gdd thead th{padding-bottom:.4vw}
+.lg-root .tl-list .l small{font-weight:400}

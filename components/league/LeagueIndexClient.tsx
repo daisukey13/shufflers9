@@ -36,7 +36,7 @@ export default function LeagueIndexClient({ events }: { events: LeagueEvent[] })
     for (let n = 2; taken.has(slug); n++) slug = `${date}-${n}`
     const { data, error } = await sb.from('league_events').insert({ slug, event_date: date, title: t }).select('id').single()
     if (error || !data) { setBusy(false); setMsg('作成できませんでした（管理者としてログインしているか確認してください）'); return }
-    await sb.from('league_docs').insert({ event_id: data.id, path: 'event/config', data: { title: t, format: 6, teams: {}, seeds: null } })
+    await sb.from('league_docs').insert({ event_id: data.id, path: 'event/config', data: { title: t, format: 6, fmtFixed: false, teams: {}, seeds: null } })
     router.push(`/league/${slug}#admin`)
   }
 
