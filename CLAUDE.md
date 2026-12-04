@@ -83,6 +83,7 @@ types/index.ts      # 全 TypeScript 型定義
 - `/league` — 大会一覧。管理者は大会の作成・削除ができる
 - `/league/実施年月日` — 大会ライブ。`#display`（プロジェクタ）、`#score`（得点入力）、`#admin`（本部：タイマー・設定・リセット）、`#display-standings` などの固定表示
 - 当日スケジュール：本部の「大会の設定」で受付・開会の時刻と、練習・試合・インターバルなどの分数を設定すると、プロジェクタの「スケジュール」ページ（`#display-schedule`）に各ラウンドの時刻と組み合わせが出る。設定は `event/config` の `sched`。練習・試合・インターバルの分数は本部タイマーにも使う（`schedCfg()`・`daySchedule()`）
+- チーム数は本部で「未定／6／7／8」を選ぶ（`event/config` の `fmtFixed`。新しい大会は未定から）。未定の間は、大会ページ（`/league/実施年月日`）とプロジェクタのスケジュールに 6・7・8チームの目安を並べて出す（`guideTable()`）。決まると、大会ページに当日の流れと、対戦表の各ラウンドの時刻が出る
 - 画面本体は `lib/league/app.js`（claude.ai の試作版から移植した素の JS）。`components/league/LeagueLive.tsx` が Supabase につないで起動する
 - データは `league_events`（大会）と `league_docs`（大会ごとの設定・タイマー・得点・写真の記録を path ごとに jsonb で保存）。写真と動画は Storage の `league-media` バケット
 - 読み取りは誰でも、書き込みは2段階認証を済ませた管理者（`players.is_admin`）だけ（RLS と `is_league_admin()`）。ページ右上に管理者ログイン・ログアウト（`components/league/LeagueAuthBar.tsx`）。変更は Realtime で配信し、30秒ごとの読み直しでも追いつく
