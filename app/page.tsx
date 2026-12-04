@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import AuthCallbackHandler from '@/components/auth/AuthCallbackHandler'
 
-// toyoura.online のトップページ：競技別ランキングと、マイナーリーグ（大会）への入り口
+// toyoura.online のトップページ：競技別ランキングと、マイナースポーツリーグ（大会）への入り口
 const rankings = [
   {
     name: 'テーブルシャッフルボード',
@@ -71,7 +71,7 @@ export default function PortalPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-bold mb-4 text-amber-100">マイナーリーグ</h2>
+          <h2 className="text-lg font-bold mb-4 text-amber-100">マイナースポーツリーグ</h2>
           <Link href="/league" className="block rounded-2xl border border-amber-400/40 bg-gradient-to-br from-amber-500/20 to-amber-900/5 p-6 hover:brightness-125 transition">
             <h3 className="font-bold text-lg">大会一覧</h3>
             <p className="mt-1 text-sm text-gray-400">
