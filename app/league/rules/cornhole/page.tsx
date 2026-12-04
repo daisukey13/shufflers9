@@ -40,7 +40,7 @@ export default function CornholeRulesPage() {
           ['床に落ちた・床に触れている', '0点'],
           ['床で弾んでから台に乗った（すぐに取り除く）', '0点'],
         ]} />
-        <p className="font-bold text-amber-100">打ち消し方式</p>
+        <p className="font-bold text-amber-100">打ち消し方式（差分を加点）</p>
         <p>エンドが終わったら、両チームの点を比べて、多いチームに<b>差の分だけ</b>点が入ります。1エンドで点が入るのは、片方のチームだけです。</p>
         <p className="rounded-xl bg-[#0f1d2e] border border-gray-700/60 px-4 py-3 text-sm text-gray-300">
           例：赤が穴に1つ・台の上に2つで5点、青が台の上に2つで2点なら、赤に<b className="text-amber-200">3点</b>が入ります。
