@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
+import { hasMfa, MFA_REQUIRED_MESSAGE } from '@/lib/auth/mfa'
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient()
@@ -9,6 +10,7 @@ export async function POST(req: NextRequest) {
 
   const { data: player } = await supabase.from('players').select('is_admin').eq('user_id', user.id).single()
   if (!player?.is_admin) return NextResponse.json({ error: '管理者権限が必要です' }, { status: 403 })
+  if (!(await hasMfa(supabase))) return NextResponse.json({ error: MFA_REQUIRED_MESSAGE }, { status: 403 })
 
   const { tournament_id } = await req.json()
   const adminClient = createAdminClient()

@@ -84,7 +84,7 @@ types/index.ts      # 全 TypeScript 型定義
 - `/league/実施年月日` — 大会ライブ。`#display`（プロジェクタ）、`#score`（得点入力）、`#admin`（本部：タイマー・設定・リセット）、`#display-standings` などの固定表示
 - 画面本体は `lib/league/app.js`（claude.ai の試作版から移植した素の JS）。`components/league/LeagueLive.tsx` が Supabase につないで起動する
 - データは `league_events`（大会）と `league_docs`（大会ごとの設定・タイマー・得点・写真の記録を path ごとに jsonb で保存）。写真と動画は Storage の `league-media` バケット
-- 読み取りは誰でも、書き込みは管理者（`players.is_admin`）だけ（RLS と `is_league_admin()`）。変更は Realtime で配信し、30秒ごとの読み直しでも追いつく
+- 読み取りは誰でも、書き込みは2段階認証を済ませた管理者（`players.is_admin`）だけ（RLS と `is_league_admin()`）。ページ右上に管理者ログイン・ログアウト（`components/league/LeagueAuthBar.tsx`）。変更は Realtime で配信し、30秒ごとの読み直しでも追いつく
 - テーブル・ポリシー・バケットの作成 SQL は `supabase/league.sql`
 
 ---
@@ -140,6 +140,15 @@ types/index.ts      # 全 TypeScript 型定義
 - `players.is_admin = true` で判定
 - 管理者ページは layout.tsx でリダイレクト
 - 管理者 API は全てリクエスト内で admin 確認を行う
+
+### 管理者の2段階認証（認証アプリ）
+- 管理者は、パスワードに加えて認証アプリ（TOTP）の6桁の数字を入れたログイン（アクセストークンの `aal` が `aal2`）でなければ管理操作をできない。一般の会員は今までどおりパスワードだけ
+- `/mfa` — 登録（QR コード）・毎回の数字の入力・端末の追加と解除。管理者がログインすると `/api/auth/login` が `/mfa?next=…` へ回す
+- サーバー側の判定は `lib/auth/mfa.ts` の `hasMfa()`（`getClaims()` で署名を確かめてから `aal` を見る）。管理者ページの layout と、管理者 API すべてで確認する
+- データベース側は `supabase/admin-mfa.sql`。RLS が有効な public の全テーブルと storage.objects に、「管理者なら aal2 のときだけ書き込み可」の制限ポリシー（restrictive）を足している。`is_league_admin()` も aal2 込み
+- 新しい管理者 API を作るときは、is_admin の確認のあとに `hasMfa(supabase)` も確認すること。新しいテーブルを作ったら `supabase/admin-mfa.sql` を実行し直す
+- 端末をなくした管理者は、Supabase の管理画面（Authentication → Users → その人 → MFA factors）で登録を消すと、次のログインで登録し直せる
+- `/login?next=/league/…` のように `next` を付けると、ログイン後にそのページへ戻る（サイト内のアドレスだけ。`safeNext()`）
 
 ---
 

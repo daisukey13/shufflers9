@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
+import { hasMfa } from '@/lib/auth/mfa'
 
 const ONE_YEAR_AGO = () => {
   const d = new Date()
@@ -23,7 +24,8 @@ async function isAuthorized(req: NextRequest): Promise<boolean> {
     .select('is_admin')
     .eq('user_id', user.id)
     .single()
-  return !!player?.is_admin
+  // 管理者でも2段階認証を済ませていなければ不可
+  return !!player?.is_admin && (await hasMfa(supabase))
 }
 
 async function getInactivePlayers() {

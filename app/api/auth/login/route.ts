@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { mfaUrl, safeNext } from '@/lib/auth/mfa'
 
 export async function POST(req: NextRequest) {
-  const { turnstileToken, nameOrEmail, password, mode } = await req.json()
+  const { turnstileToken, nameOrEmail, password, mode, next } = await req.json()
 
   if (typeof nameOrEmail !== 'string' || !nameOrEmail.trim() || typeof password !== 'string' || !password) {
     return NextResponse.json({ error: 'ログイン情報を入力してください' }, { status: 400 })
@@ -68,6 +69,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'このアカウントは無効化されています' }, { status: 403 })
   }
 
-  const redirectTo = player?.is_admin ? '/shufflers/admin' : '/shufflers/mypage'
+  // 管理者は続けて2段階認証（認証アプリの数字）へ。済むと next（なければ管理画面）へ進む
+  const back = safeNext(next)
+  const redirectTo = player?.is_admin ? mfaUrl(back ?? '/shufflers/admin') : (back ?? '/shufflers/mypage')
   return NextResponse.json({ redirectTo })
 }
