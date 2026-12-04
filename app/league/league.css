@@ -663,3 +663,7 @@
 .lg-root .d-fab span{font-size:20px;line-height:1}
 .lg-root .d-fab:active{cursor:grabbing;background:rgba(47,127,240,.95)}
 @media (max-width:760px){ .lg-root.display .d-wrap.has-fab{padding-bottom:20px} }
+/* チーム紹介：4人のチームでも最後の人が切れないよう、行を少し詰める */
+.lg-root .tc li{padding:calc(.3*var(--u)) 0}
+.lg-root .c3 .tc li{font-size:calc(1.6*var(--u))}
+.lg-root .tc ul{gap:calc(.2*var(--u))}
