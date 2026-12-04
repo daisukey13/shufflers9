@@ -7,7 +7,7 @@ const ITEMS = [
   {
     label: 'ランキング',
     sub: 'RANKINGS',
-    href: '/rankings',
+    href: '/shufflers/rankings',
     emoji: '🏆',
     bg: 'from-yellow-900 via-amber-800 to-yellow-950',
     border: '#f59e0b',
@@ -19,7 +19,7 @@ const ITEMS = [
   {
     label: 'メンバー',
     sub: 'MEMBERS',
-    href: '/players',
+    href: '/shufflers/players',
     emoji: '👥',
     bg: 'from-blue-900 via-blue-800 to-blue-950',
     border: '#3b82f6',
@@ -31,7 +31,7 @@ const ITEMS = [
   {
     label: '試合結果',
     sub: 'MATCHES',
-    href: '/matches',
+    href: '/shufflers/matches',
     emoji: '🎯',
     bg: 'from-green-900 via-emerald-800 to-green-950',
     border: '#10b981',

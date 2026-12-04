@@ -31,5 +31,5 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return NextResponse.redirect(new URL('/mypage/edit?welcome=1', request.url))
+  return NextResponse.redirect(new URL('/shufflers/mypage/edit?welcome=1', request.url))
 }

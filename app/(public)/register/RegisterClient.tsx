@@ -88,7 +88,7 @@ export default function RegisterClient() {
     }
 
     // 認証成功でセッション確立 → プロフィール入力へ
-    router.replace('/mypage/edit?welcome=1')
+    router.replace('/shufflers/mypage/edit?welcome=1')
   }
 
   const handleResend = async () => {

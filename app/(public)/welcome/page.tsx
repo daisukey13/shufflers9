@@ -130,7 +130,7 @@ export default function WelcomePage() {
 
         {/* CTAボタン */}
         <button
-          onClick={() => router.push('/mypage/edit?welcome=1')}
+          onClick={() => router.push('/shufflers/mypage/edit?welcome=1')}
           className="w-full py-4 rounded-2xl font-extrabold text-lg text-gray-900 transition-all neon-btn-gold"
           style={{
             background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%)',

@@ -98,7 +98,7 @@ export default function ProfileSetupClient({ avatars, takenUrls = [] }: { avatar
           </div>
 
           <button
-            onClick={() => router.push('/mypage')}
+            onClick={() => router.push('/shufflers/mypage')}
             className="w-full bg-purple-600 hover:bg-purple-700 text-white py-2.5 rounded-xl text-sm font-medium transition"
           >
             マイページへ進む →

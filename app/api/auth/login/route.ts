@@ -68,6 +68,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'このアカウントは無効化されています' }, { status: 403 })
   }
 
-  const redirectTo = player?.is_admin ? '/admin' : '/mypage'
+  const redirectTo = player?.is_admin ? '/shufflers/admin' : '/shufflers/mypage'
   return NextResponse.json({ redirectTo })
 }

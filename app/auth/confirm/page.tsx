@@ -20,25 +20,25 @@ export default function ConfirmPage() {
       // PKCE flow
       if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code)
-        if (!error) { router.replace('/mypage/edit?welcome=1'); return }
+        if (!error) { router.replace('/shufflers/mypage/edit?welcome=1'); return }
       }
 
       // Email OTP flow (token_hash)
       if (token_hash && type) {
         const { error } = await supabase.auth.verifyOtp({ token_hash, type })
-        if (!error) { router.replace('/mypage/edit?welcome=1'); return }
+        if (!error) { router.replace('/shufflers/mypage/edit?welcome=1'); return }
       }
 
       // Implicit flow: hash fragment (#access_token=...) — Supabase JS SDK handles this automatically
       // Just wait for session to be established
       const { data: { session } } = await supabase.auth.getSession()
-      if (session) { router.replace('/mypage/edit?welcome=1'); return }
+      if (session) { router.replace('/shufflers/mypage/edit?welcome=1'); return }
 
       // Listen for auth state in case it arrives async
       const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
         if (session) {
           subscription.unsubscribe()
-          router.replace('/mypage/edit?welcome=1')
+          router.replace('/shufflers/mypage/edit?welcome=1')
         }
       })
 

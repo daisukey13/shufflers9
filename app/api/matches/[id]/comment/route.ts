@@ -44,7 +44,7 @@ export async function POST(
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
     if (!updated?.length) return NextResponse.json({ error: 'この試合へのコメント権限がありません' }, { status: 403 })
 
-    revalidatePath('/matches')
+    revalidatePath('/shufflers/matches')
     return NextResponse.json({ success: true, field: clientField })
   }
 
@@ -72,7 +72,7 @@ export async function POST(
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-  revalidatePath('/matches')
+  revalidatePath('/shufflers/matches')
   return NextResponse.json({ success: true, field })
 }
 
@@ -110,6 +110,6 @@ export async function DELETE(
 
   await adminClient.from('singles_matches').update({ [field]: null }).eq('id', id)
 
-  revalidatePath('/matches')
+  revalidatePath('/shufflers/matches')
   return NextResponse.json({ success: true })
 }
