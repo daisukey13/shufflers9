@@ -658,3 +658,8 @@
   .lg-root.display .d-head{flex-wrap:wrap;row-gap:4px}
   .lg-root.display .d-head .sub,.lg-root.display .d-head span{white-space:normal}
 }
+/* スマホ用の動かせるメニューボタン（ドラッグで移動、タップでメニュー） */
+.lg-root .d-fab{position:fixed;z-index:30;width:56px;height:56px;border-radius:50%;background:rgba(30,50,73,.92);border:1px solid #3a5878;color:#eef3f8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;line-height:1.1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.lg-root .d-fab span{font-size:20px;line-height:1}
+.lg-root .d-fab:active{cursor:grabbing;background:rgba(47,127,240,.95)}
+@media (max-width:760px){ .lg-root.display .d-wrap.has-fab{padding-bottom:20px} }
