@@ -11,8 +11,58 @@ function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;')
 }
 
+// 例: "gMbkHceJygMKsVqqggSfwrp" のような、英字だけで大文字小文字が頻繁に入れ替わる無意味な文字列
+function looksLikeRandomString(s: string): boolean {
+  const t = s.trim()
+  if (!/^[A-Za-z]{12,}$/.test(t)) return false
+  const upper = (t.match(/[A-Z]/g) ?? []).length
+  const lower = t.length - upper
+  if (upper < 3 || lower < 3) return false
+  let switches = 0 // 大文字⇔小文字の切り替わり回数
+  let upperPairs = 0 // 大文字が連続する箇所の数（CamelCase の英単語ではまず起きない）
+  for (let i = 1; i < t.length; i++) {
+    const a = t[i - 1] === t[i - 1].toUpperCase()
+    const b = t[i] === t[i].toUpperCase()
+    if (a !== b) switches++
+    if (a && b) upperPairs++
+  }
+  const vowelRatio = (t.match(/[aeiou]/gi) ?? []).length / t.length // 英語は概ね 0.3 以上
+  return switches >= 5 && (vowelRatio < 0.2 || upperPairs >= 3)
+}
+
 export async function POST(req: NextRequest) {
-  const { name, email, message } = await req.json()
+  const body = await req.json().catch(() => ({}))
+  const { name, email, message, website, turnstileToken } = body ?? {}
+
+  // ハニーポット（人には見えない欄）に入力があればボット → 成功を装って破棄
+  if (typeof website === 'string' && website.trim() !== '') {
+    console.warn('Contact spam blocked: honeypot')
+    return NextResponse.json({ success: true })
+  }
+
+  // Cloudflare Turnstile 検証
+  if (typeof turnstileToken !== 'string' || !turnstileToken) {
+    return NextResponse.json({ error: '人間認証を完了してください' }, { status: 400 })
+  }
+  try {
+    const ip = req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+    const tsRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        secret: process.env.TURNSTILE_SECRET_KEY,
+        response: turnstileToken,
+        ...(ip ? { remoteip: ip } : {}),
+      }),
+    })
+    const tsData = await tsRes.json()
+    if (!tsData.success) {
+      return NextResponse.json({ error: '人間認証に失敗しました。もう一度お試しください' }, { status: 400 })
+    }
+  } catch (e) {
+    console.error('Turnstile verify error:', e)
+    return NextResponse.json({ error: '人間認証に失敗しました。もう一度お試しください' }, { status: 400 })
+  }
 
   if (!name || !email || !message) {
     return NextResponse.json({ error: '全ての項目を入力してください' }, { status: 400 })
@@ -24,6 +74,12 @@ export async function POST(req: NextRequest) {
   // replyTo ヘッダーインジェクション防止
   if (/[\r\n]/.test(email) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: 'メールアドレスの形式が正しくありません' }, { status: 400 })
+  }
+
+  // 無意味なランダム文字列の送信 → 成功を装って破棄
+  if (looksLikeRandomString(message) || (looksLikeRandomString(name) && message.trim().length < 40 && !/\s/.test(message.trim()))) {
+    console.warn('Contact spam blocked: random string')
+    return NextResponse.json({ success: true })
   }
 
   if (!process.env.RESEND_API_KEY) {

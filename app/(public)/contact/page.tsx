@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Turnstile from '@/components/ui/Turnstile'
 
 export default function ContactPage() {
   const [name, setName] = useState('')
@@ -8,17 +9,33 @@ export default function ContactPage() {
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
+  const [website, setWebsite] = useState('') // ハニーポット
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const [turnstileKey, setTurnstileKey] = useState(0)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!turnstileToken) {
+      setErrorMsg('人間認証を完了してください')
+      setStatus('error')
+      return
+    }
     setStatus('loading')
     setErrorMsg('')
 
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, message }),
-    })
+      body: JSON.stringify({ name, email, message, website, turnstileToken }),
+    }).catch(() => null)
+
+    if (!res) {
+      setErrorMsg('送信に失敗しました')
+      setStatus('error')
+      setTurnstileToken(null)
+      setTurnstileKey(k => k + 1)
+      return
+    }
 
     if (res.ok) {
       setStatus('success')
@@ -26,9 +43,12 @@ export default function ContactPage() {
       setEmail('')
       setMessage('')
     } else {
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
       setErrorMsg(data.error ?? '送信に失敗しました')
       setStatus('error')
+      // Turnstile トークンは使い捨てのため再発行
+      setTurnstileToken(null)
+      setTurnstileKey(k => k + 1)
     }
   }
 
@@ -87,13 +107,34 @@ export default function ContactPage() {
               />
             </div>
 
+            {/* ハニーポット：人には見えない欄。ボットが入力すると破棄される */}
+            <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
+              <label>
+                Website
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={e => setWebsite(e.target.value)}
+                />
+              </label>
+            </div>
+
+            <Turnstile
+              key={turnstileKey}
+              onVerify={token => setTurnstileToken(token)}
+              onError={() => setTurnstileToken(null)}
+            />
+
             {status === 'error' && (
               <p className="text-red-400 text-sm">{errorMsg}</p>
             )}
 
             <button
               type="submit"
-              disabled={status === 'loading'}
+              disabled={status === 'loading' || !turnstileToken}
               className="w-full py-3 bg-amber-600 hover:bg-amber-500 disabled:bg-gray-700 disabled:text-gray-500 rounded-xl font-semibold transition"
             >
               {status === 'loading' ? '送信中...' : '送信する'}
