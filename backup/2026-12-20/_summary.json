@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-20",
   "tables": {
     "players": 20,
-    "singles_matches": 104,
+    "singles_matches": 107,
     "doubles_matches": 25,
     "teams": 0,
     "team_members": 0,
