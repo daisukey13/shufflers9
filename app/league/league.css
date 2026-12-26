@@ -690,3 +690,25 @@
 .lg-root .fr-tb.n7 table.frt td.rk.rng,.lg-root .fr-tb.n8 table.frt td.rk.rng{font-size:calc(1.4*var(--u))}
 .lg-root .fr-live{font-size:calc(1.4*var(--u));color:#cfdae6}
 .lg-root .fr-live b{font-family:var(--lg-num);font-size:1.4em;color:#fff;margin-left:calc(.4*var(--u))}
+
+/* 4チーム・2種競技 */
+.lg-root .tg-grid.c2{grid-template-columns:repeat(2,1fr)}
+.lg-root table.xt td.two{background:transparent;padding:0}
+.lg-root table.xt td .tw{display:flex;align-items:center;justify-content:center;gap:calc(.5*var(--u));background:#15263a;border-radius:calc(.4*var(--u));height:calc(3.3*var(--u))}
+.lg-root table.xt td .tw + .tw{margin-top:calc(.25*var(--u))}
+.lg-root table.xt td .tw.w{background:#4a3c08;color:#ffd23f}
+.lg-root table.xt td .tw.l{color:#7f95ab}
+.lg-root table.xt td .tw.d{background:#24384f;color:#cfdae6}
+.lg-root table.xt td .tw.w .mk{color:#ffd23f}
+.lg-root table.xt td .tw.l .mk{color:#7f95ab}
+.lg-root table.xt td .tw.d .mk{color:#cfdae6}
+.lg-root table.xt td .tw.lv{box-shadow:inset 0 0 0 calc(.15*var(--u)) #ffd23f;color:#ffd23f}
+.lg-root table.xt td .tw.pd{color:#4c637b;font-size:calc(1.3*var(--u))}
+.lg-root .evr{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.6}
+.lg-root .evr li{display:grid;grid-template-columns:5em 1fr;gap:8px}
+/* ラストエンドの合図 */
+.lg-root .d-phase.lastend,.lg-root .badge.lastend,.lg-root .d-pill.le{background:#ff5a4f;color:#fff}
+.lg-root .d-head.le{background:#4a1512;box-shadow:inset 0 0 0 calc(.25*var(--u)) #ff5a4f;animation:lg-le 1s ease-in-out 8}
+.lg-root .d-head.le .sub{color:#fff;font-weight:700}
+@keyframes lg-le{50%{background:#a5281f}}
+@media (prefers-reduced-motion:reduce){.lg-root .d-head.le{animation:none}}
