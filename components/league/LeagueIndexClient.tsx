@@ -8,12 +8,15 @@ import { formatEventDate, type LeagueEvent } from '@/lib/league/events'
 import { getLeagueRole } from '@/lib/league/role'
 
 const DEFAULT_TITLE = '3種競技大会'
+const TITLE_2 = '2種競技 テスト大会'
 
 export default function LeagueIndexClient({ events }: { events: LeagueEvent[] }) {
   const router = useRouter()
   const [isAdmin, setIsAdmin] = useState(false)
   const [date, setDate] = useState('')
   const [title, setTitle] = useState(DEFAULT_TITLE)
+  // 3＝3種競技（6〜8チーム）、2＝2種競技（SB・CH、4チーム）
+  const [kind, setKind] = useState<'3' | '2'>('3')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const [armDelete, setArmDelete] = useState<string | null>(null)
@@ -27,7 +30,7 @@ export default function LeagueIndexClient({ events }: { events: LeagueEvent[] })
     e.preventDefault()
     setMsg('')
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setMsg('実施日を選んでください'); return }
-    const t = title.trim().slice(0, 60) || DEFAULT_TITLE
+    const t = title.trim().slice(0, 60) || (kind === '2' ? TITLE_2 : DEFAULT_TITLE)
     setBusy(true)
     const sb = createClient()
     // 同じ日に2つ目の大会を作るときは 2026-01-17-2 のように番号を付ける
@@ -36,8 +39,14 @@ export default function LeagueIndexClient({ events }: { events: LeagueEvent[] })
     for (let n = 2; taken.has(slug); n++) slug = `${date}-${n}`
     const { data, error } = await sb.from('league_events').insert({ slug, event_date: date, title: t }).select('id').single()
     if (error || !data) { setBusy(false); setMsg('作成できませんでした（管理者としてログインしているか確認してください）'); return }
-    await sb.from('league_docs').insert({ event_id: data.id, path: 'event/config', data: { title: t, format: 6, fmtFixed: false, teams: {}, seeds: null } })
+    await sb.from('league_docs').insert({ event_id: data.id, path: 'event/config', data: { title: t, format: kind === '2' ? 4 : 6, fmtFixed: kind === '2', teams: {}, seeds: null } })
     router.push(`/league/${slug}#admin`)
+  }
+
+  function changeKind(k: '3' | '2') {
+    setKind(k)
+    // 大会名を書きかえていなければ、種類に合わせた名前にする
+    if (title === DEFAULT_TITLE || title === TITLE_2) setTitle(k === '2' ? TITLE_2 : DEFAULT_TITLE)
   }
 
   async function deleteEvent(ev: LeagueEvent) {
@@ -59,6 +68,15 @@ export default function LeagueIndexClient({ events }: { events: LeagueEvent[] })
       {isAdmin && (
         <form onSubmit={createEvent} className="mt-8 rounded-2xl border border-amber-400/30 bg-amber-500/5 p-5">
           <h2 className="font-bold text-amber-100">新しい大会を作る（管理者）</h2>
+          <fieldset className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <legend className="text-gray-400 mb-1">大会の種類</legend>
+            {([['3', '3種競技（SB・CH・モルック／6〜8チーム）'], ['2', '2種競技（SB・CH／4チーム）']] as const).map(([k, label]) => (
+              <label key={k} className="flex items-center gap-2">
+                <input type="radio" name="kind" checked={kind === k} onChange={() => changeKind(k)} className="accent-amber-500 w-4 h-4" />
+                {label}
+              </label>
+            ))}
+          </fieldset>
           <div className="mt-3 grid gap-3 sm:grid-cols-[180px_1fr_auto] items-end">
             <label className="text-sm">
               <span className="block text-gray-400 mb-1">実施日</span>
