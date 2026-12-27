@@ -712,3 +712,16 @@
 .lg-root .d-head.le .sub{color:#fff;font-weight:700}
 @keyframes lg-le{50%{background:#a5281f}}
 @media (prefers-reduced-motion:reduce){.lg-root .d-head.le{animation:none}}
+/* 確定漏れの警告 */
+.lg-root .unset-w{position:sticky;top:8px;z-index:20}
+.lg-root .unset{background:#fbe9e7;border:2px solid var(--red);border-radius:12px;padding:12px 14px;margin:12px 0 14px;color:#5e1710;box-shadow:0 4px 14px rgba(0,0,0,.14);max-height:45vh;overflow:auto}
+.lg-root .unset .ut{display:block;font-size:17px;color:#a32a20}
+.lg-root .unset .un{font-size:13px}
+.lg-root .ug{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;border-top:1px solid #e9bdb7;margin-top:8px;padding-top:8px}
+.lg-root .ui small{display:block;font-size:13px}
+.lg-root .ui strong{font-size:17px}
+.lg-root .ub{display:flex;gap:8px}
+.lg-root .ub .btn{min-height:44px}
+.lg-root .unote{margin:calc(.8*var(--u)) 0 0;padding:calc(.6*var(--u)) calc(1*var(--u));border-radius:calc(.6*var(--u));background:#4a1512;color:#fff;font-size:calc(1.35*var(--u));line-height:1.5}
+.lg-root .unote b{color:#ffb3ab;display:block}
+.lg-root .unote span{margin-right:1.2em;display:inline-block}
