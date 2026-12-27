@@ -51,7 +51,7 @@ export default function LeagueLive({ eventId, title }: { eventId: string; title:
   return (
     <div className="relative">
       {/* プロジェクタ表示（#display）のときは画面全体を覆うので、この帯は隠れる */}
-      <div className="absolute right-4 top-3 z-10">
+      <div className="absolute right-4 top-3 z-10 print:hidden">
         <LeagueAuthBar role={role} tone="light" />
       </div>
       <div ref={ref} className="lg-root" />
